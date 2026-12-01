@@ -293,7 +293,7 @@ export function SignalDisruptionForm({ onDisruptionSubmitted }: ReportADisruptio
 
   return (
     <section id="report" className="w-full scroll-mt-20 space-y-4 md:sticky md:top-24" aria-labelledby="report-title">
-      <div className="flex h-10 items-center">
+      <div className="hidden h-10 items-center md:flex">
         <h2 id="report-title" className="text-lg font-bold tracking-tight truncate lg:text-xl">
           {t("report.title")}
         </h2>
