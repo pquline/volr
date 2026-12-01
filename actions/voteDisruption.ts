@@ -1,24 +1,23 @@
-'use server';
+export type Vote = 'up' | 'down';
 
-export async function voteDisruption(id: string, voteType: 'up' | 'down' | 'remove', previousVote?: 'up' | 'down') {
+/**
+ * Called from the browser (not a server action) so the API sees the user's own
+ * IP and anonymous voter cookie.
+ * @param vote the vote the user wants to have on this report; null removes it
+ */
+export async function voteDisruption(id: string, vote: Vote | null) {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
-    const response = await fetch(`${baseUrl}/api/disruptions/${id}/vote`, {
+    const response = await fetch(`/api/disruptions/${id}/vote`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ voteType, previousVote }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ vote }),
     });
-
+    const data = await response.json().catch(() => null);
     if (!response.ok) {
-      throw new Error('Failed to vote on disruption');
+      return { success: false as const, status: response.status, error: data?.error as string | undefined };
     }
-
-    const data = await response.json();
-    return { success: true, data };
-  } catch (error) {
-    console.error('Error voting on disruption:', error);
-    return { success: false, error: 'Failed to vote on disruption' };
+    return { success: true as const, votes: data.votes as number, myVote: data.myVote as Vote | null };
+  } catch {
+    return { success: false as const, status: 0, error: undefined };
   }
 }

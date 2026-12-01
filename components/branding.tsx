@@ -1,22 +1,22 @@
 "use client";
 
-import * as React from "react";
+import { Link } from "@/i18n/client";
 import Image from "next/image";
-import Link from "next/link";
+import * as React from "react";
 import Logo from "../public/logo.png";
 
 const Branding: React.FC = () => {
   return (
-    <Link href="/">
-      <div className="flex items-center">
-        <Image
-          src={Logo}
-          alt="Logo"
-          width={40}
-          height={40}
-        />
-        <h1 className="ml-4 text-2xl font-extrabold tracking-tight font-mono">volr</h1>
-      </div>
+    <Link href="/" className="group flex items-center gap-3 rounded-md" aria-label="volr">
+      <Image
+        src={Logo}
+        alt=""
+        width={36}
+        height={36}
+        priority
+        className="transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110"
+      />
+      <span className="hidden font-mono text-2xl font-extrabold tracking-tight min-[360px]:inline">volr</span>
     </Link>
   );
 };

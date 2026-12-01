@@ -1,3 +1,4 @@
+import { CityProvider } from "@/components/city-toggle";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -6,7 +7,6 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { GeistSans } from "geist/font/sans";
 import { notFound } from "next/navigation";
-import { NextResponse } from "next/server";
 import "../globals.css";
 import type { Metadata, Viewport } from "next";
 
@@ -14,7 +14,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#030712",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#030712" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -35,25 +38,18 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
   children,
-  params: { locale },
+  params,
 }: {
   children: React.ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
   let messages;
   try {
     messages = await getMessages({ locale });
   } catch {
     notFound();
   }
-
-  const response = NextResponse.next();
-  response.cookies.set('NEXT_LOCALE', locale, {
-    path: '/',
-    maxAge: 31536000,
-    sameSite: 'lax',
-    secure: true
-  });
 
   return (
     <html lang={locale} suppressHydrationWarning className={GeistSans.className}>
@@ -66,13 +62,15 @@ export default async function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <div className="flex flex-col min-h-screen">
-              <Header />
-              <main className="flex-1 py-4 bg-gradient-to-t from-secondary/5 to-secondary/30">
-                {children}
-              </main>
-              <Footer />
-            </div>
+            <CityProvider>
+              <div className="flex flex-col min-h-screen">
+                <Header />
+                <main className="flex-1 py-6 sm:py-8 bg-app">
+                  {children}
+                </main>
+                <Footer />
+              </div>
+            </CityProvider>
             <Toaster />
           </ThemeProvider>
         </NextIntlClientProvider>

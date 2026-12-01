@@ -3,7 +3,6 @@
 @tailwind utilities;
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
   pointer-events: auto !important;
 }
 
@@ -32,7 +31,7 @@ body {
     --border: 220 13% 91%;
     --input: 220 13% 91%;
     --ring: 262.1 83.3% 57.8%;
-    --radius: 1rem;
+    --radius: 0.875rem;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
@@ -82,5 +81,42 @@ body {
   }
   button, a, [role="button"] {
     pointer-events: auto !important;
+  }
+  ::selection {
+    @apply bg-primary/25;
+  }
+}
+
+@layer utilities {
+  /* Soft radial glow behind the page content */
+  .bg-app {
+    background-image:
+      radial-gradient(60rem 30rem at 50% -10rem, hsl(var(--primary) / 0.10), transparent 70%);
+    background-repeat: no-repeat;
+  }
+  .dark .bg-app {
+    background-image:
+      radial-gradient(60rem 30rem at 50% -10rem, hsl(var(--primary) / 0.18), transparent 70%);
+  }
+  /* Fade children in one after another */
+  .stagger-children > * {
+    @apply animate-fade-in-up;
+  }
+  .stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+  .stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+  .stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+  .stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+  .stagger-children > *:nth-child(n+6) { animation-delay: 300ms; }
+  /* Stagger children entrance: set --i on each child */
+  .stagger {
+    animation-delay: calc(var(--i, 0) * 50ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

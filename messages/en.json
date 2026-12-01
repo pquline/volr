@@ -1,34 +1,26 @@
 {
   "common": {
-    "loading": "Loading...",
+    "loading": "Loading…",
     "error": "An error occurred",
-    "retry": "Retry",
-    "save": "Save",
-    "cancel": "Cancel",
-    "confirm": "Confirm",
-    "delete": "Delete",
-    "edit": "Edit",
-    "search": "Search",
-    "noResults": "No results found",
-    "required": "Required"
+    "back": "Back",
+    "optional": "optional",
+    "sending": "Sending…",
+    "notFound": "Page not found",
+    "notFoundHint": "The page you're looking for doesn't exist or has moved.",
+    "backToHome": "Back to home",
+    "lastUpdated": "Last updated: {date}"
   },
   "navigation": {
-    "home": "Home",
     "about": "About",
-    "contact": "Contact",
-    "settings": "Settings",
-    "legalMentions": "Legal Mentions",
-    "privacyPolicy": "Privacy Policy",
-    "termsOfUse": "Terms of Use",
+    "legalMentions": "Legal notice",
+    "privacyPolicy": "Privacy policy",
+    "termsOfUse": "Terms of use",
     "madeWith": "made with",
     "on": "on",
     "noRightsReserved": "No rights reserved."
   },
   "language": {
-    "switch": "Switch language",
-    "current": "Current language",
-    "title": "Language",
-    "change": "Change language"
+    "title": "Language"
   },
   "theme": {
     "title": "Theme",
@@ -37,8 +29,7 @@
     "system": "System"
   },
   "settings": {
-    "title": "Settings",
-    "accessibility": "Accessibility"
+    "title": "Settings"
   },
   "city": {
     "select": "Select city",
@@ -47,229 +38,256 @@
     "rennes": "Rennes"
   },
   "disruptions": {
-    "title": "Reported Disruptions",
-    "loading": "Loading disruptions...",
-    "filter": "Filter by line or station...",
+    "title": "Reported disruptions",
+    "loading": "Loading disruptions…",
     "search": {
-      "placeholder": "Filter by line or station..."
+      "placeholder": "Filter by line or stop…"
     },
     "sort": {
       "title": "Sort by",
       "byLine": "Line",
-      "byStation": "Station",
-      "byVotes": "Accuracy Score"
+      "byStation": "Stop",
+      "byVotes": "Reliability"
     },
     "noResults": "No disruptions match your search",
     "noDisruptions": "No reported disruptions",
     "card": {
-      "station": "Station",
       "line": "Line {line}",
-      "lastUpdated": "Last Update",
-      "comment": "Comment",
-      "accuracyScore": "Accuracy Score",
-      "actions": "Update",
-      "confirm": "Confirm",
-      "delete": "Delete"
-    },
-    "update": {
-      "success": "Disruption updated successfully!",
-      "error": "Failed to update disruption"
-    },
-    "delete": {
-      "title": "Delete Entry",
-      "description": "Are you sure you want to delete this entry? This action cannot be undone.",
-      "success": "Disruption deleted successfully!",
-      "error": "Failed to delete disruption"
-    },
-    "confirm": {
-      "title": "Confirm Entry",
-      "description": "Are you sure you want to confirm this entry? This action cannot be undone."
+      "reliability": "Reliability: votes for “still happening” minus votes for “over”"
     },
     "vote": {
-      "upvote": "Upvote",
-      "downvote": "Downvote",
-      "removeUpvote": "Remove upvote",
-      "removeDownvote": "Remove downvote",
-      "upSuccess": "Upvoted successfully!",
-      "downSuccess": "Downvoted successfully!",
-      "removeSuccess": "Vote removed successfully!",
-      "removeError": "Failed to remove vote",
-      "error": "Failed to update accuracy"
-    }
+      "upvote": "Still happening",
+      "downvote": "Over or inaccurate",
+      "removeUpvote": "Undo “still happening”",
+      "removeDownvote": "Undo “over or inaccurate”",
+      "upSuccess": "Thanks, marked as still happening",
+      "downSuccess": "Thanks, marked as over",
+      "removeSuccess": "Vote removed",
+      "removeError": "Could not remove your vote",
+      "error": "Could not record your vote",
+      "tooMany": "Too many votes. Please try again later.",
+      "expired": "This report has expired."
+    },
+    "noDisruptionsHint": "All clear for now. Spotted a problem? Report it."
   },
   "report": {
-    "title": "Report A Disruption",
+    "title": "Report a disruption",
     "form": {
       "labels": {
         "line": "Line",
         "station": "Station",
+        "stop": "Stop",
+        "stationOrStop": "Stop or station",
         "comment": "Comment"
       },
       "placeholders": {
-        "line": "Select a line...",
-        "station": "Select a station...",
-        "comment": "Enter an optional comment describing the disruption..."
+        "line": "Select a line",
+        "station": "Select a station",
+        "stop": "Select a stop",
+        "stationOrStop": "Select a line first",
+        "customLine": "Line name",
+        "custom": {
+          "station": "Station name",
+          "stop": "Stop name",
+          "stationOrStop": "Stop or station name"
+        },
+        "comment": "e.g. Platform to La Défense, exit 2"
       },
       "validation": {
-        "line": "Please select a line or enter a custom line",
-        "station": "Please select a station or enter a custom station",
-        "comment": "Comment must be less than 40 characters"
+        "line": "Please select or enter a line",
+        "stationOrStop": "Please select or enter a stop or station",
+        "comment": "40 characters maximum"
       },
-      "submit": "Submit",
-      "success": "Disruption reported successfully!",
+      "submit": "Report",
+      "success": "Disruption reported. Thanks!",
       "error": {
-        "noCity": "Please select a city first",
-        "submit": "Failed to submit disruption"
+        "submit": "Could not submit the report",
+        "tooMany": "You’ve posted several reports in a short time. Please wait a few minutes."
+      },
+      "otherLine": "Other (not listed)",
+      "otherStation": "Other (not listed)",
+      "lineTypes": {
+        "metro": "Metro",
+        "rer": "RER",
+        "tramway": "Tramway",
+        "bus": "Bus"
       }
-    }
+    },
+    "cta": "Report"
   },
   "about": {
-    "title": "About",
-    "description": "is a modern web application for reporting and tracking public transport disruptions. Users can add and view disruption reports for various cities and lines. No personal data is collected.",
-    "openSource": "Open source and free for everyone.",
+    "title": "About <volr></volr>",
+    "intro": {
+      "title": "What is volr?",
+      "p1": "<volr></volr> lets travellers report public transport disruptions as they happen and see what others have reported, line by line and stop by stop.",
+      "p2": "It is free, open source and needs no account."
+    },
     "features": {
       "title": "Features",
-      "list": "Real-time disruption reporting for public transport lines and stations,Multi-city support,Search and filter by line or station,Vote on the accuracy of reports,Automatic report deletion after a period of inactivity,Responsive design for mobile and desktop,No authentication required; open to all users,Dark mode"
+      "items": {
+        "i1": "Report a disruption on any metro, RER, tram or bus line in seconds",
+        "i2": "Paris, Marseille and Rennes supported",
+        "i3": "Search and sort reports by line, stop or reliability",
+        "i4": "Community voting to confirm or dismiss reports",
+        "i5": "Reports expire automatically, so the list stays current",
+        "i6": "The list refreshes on its own while the page is open",
+        "i7": "Works on mobile and desktop, in light and dark mode"
+      }
     },
     "voting": {
-      "title": "Voting & Accuracy Score",
-      "description": "Each disruption report has an accuracy score based on community voting:",
-      "list": "Anyone can upvote or downvote a report,The score is shown as an \"Accuracy Score\" badge on each report,Reports with very low accuracy are automatically deleted to keep the list relevant"
-    },
-    "tech": {
-      "title": "Tech Stack",
-      "framework": "Framework",
-      "language": "Language",
-      "database": "Database",
-      "styling": "Styling",
-      "forms": "Forms",
-      "notifications": "Notifications"
+      "title": "Voting and reliability",
+      "p1": "Each report has a reliability score that anyone can change:",
+      "items": {
+        "i1": "<b>▲ Still happening</b> adds a point and keeps the report alive a little longer",
+        "i2": "<b>▼ Over or inaccurate</b> removes a point",
+        "i3": "One vote per person and per report; click your vote again to undo it",
+        "i4": "Reports are removed 4 hours after they were posted or last confirmed, or as soon as their score reaches −10"
+      }
     },
     "privacy": {
       "title": "Privacy",
-      "description": "No personal data is collected or stored. Only disruption data (city, line, station, comment, votes) is saved. Reports are deleted automatically after a period of inactivity."
+      "p1": "No account, no tracking and no ads. Reports are anonymous and deleted automatically. Read the <privacy>privacy policy</privacy> for details."
+    },
+    "tech": {
+      "title": "Tech stack",
+      "items": {
+        "i1": "<nextjs>Next.js</nextjs> and <typescript>TypeScript</typescript>",
+        "i2": "<postgres>PostgreSQL</postgres> with <prisma>Prisma</prisma>, hosted on <supabase>Supabase</supabase>",
+        "i3": "<shadcn>shadcn/ui</shadcn> and <tailwind>Tailwind CSS</tailwind>",
+        "i4": "Hosted on <vercel>Vercel</vercel>",
+        "i5": "Source code on <github>GitHub</github>"
+      }
     },
     "contact": {
-      "title": "Contact & Contribution",
-      "openSource": "Open source",
-      "email": "Contact"
-    },
-    "lastUpdated": {
-      "title": "Last Updated",
-      "date": "14 June 2025"
+      "title": "Contact and contribution",
+      "p1": "Found a bug or have an idea? Open an issue or a pull request on <github>GitHub</github>.",
+      "p2": "You can also write to <email></email>."
     }
   },
   "legal": {
-    "title": "Legal Mentions",
-    "projectName": "Project Name",
-    "license": "License",
-    "licenseDescription": "This project is open source and distributed under the terms of the",
-    "sourceCode": "Source Code",
-    "sourceCodeDescription": "The source code is publicly available on",
+    "title": "Legal notice",
+    "publisher": {
+      "title": "Publisher",
+      "p1": "<volr></volr> is an open-source project published on a non-professional basis by its <contributors>contributors</contributors>.",
+      "p2": "Contact: <email></email>"
+    },
     "hosting": {
       "title": "Hosting",
-      "provider": "Hosting Provider"
+      "p1": "<b>Website:</b> <vercel>Vercel Inc.</vercel>, 440 N Barranca Ave #4133, Covina, CA 91723, USA.",
+      "p2": "<b>Database:</b> <supabase>Supabase Inc.</supabase>, 970 Toa Payoh North #07-04, Singapore 318992."
     },
-    "contributors": {
-      "title": "Contributors",
-      "description": "This project is maintained by its contributors. For a list of contributors, visit the",
-      "link": "contributors page"
+    "license": {
+      "title": "License",
+      "p1": "The source code is distributed under the <license>MIT License</license>: anyone can use, modify and share it.",
+      "p2": "It is publicly available on <github>GitHub</github>, and contributions are welcome."
+    },
+    "intellectualProperty": {
+      "title": "Intellectual property",
+      "p1": "Line and station names are used for information only and belong to their respective owners.",
+      "p2": "<volr></volr> is an independent project and is not affiliated with any transport operator or authority (such as RATP, SNCF, Île-de-France Mobilités, RTM or STAR)."
     },
     "liability": {
       "title": "Liability",
-      "description": "This project is provided \"as is,\" without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement. In no event shall the contributors or copyright holders be liable for any claim, damages, or other liability, whether in an action of contract, tort, or otherwise, arising from, out of, or in connection with the software or the use or other dealings in the software."
+      "p1": "Reports are written by users and are not verified. <volr></volr> is provided “as is”, without any warranty, and its contributors cannot be held responsible for decisions made based on its content. Always check your operator’s official information before travelling."
     },
     "contact": {
       "title": "Contact",
-      "description": "For inquiries or suggestions, reach out via email:"
-    },
-    "lastUpdated": {
-      "title": "Last Updated",
-      "date": "14 June 2025"
+      "p1": "For any question, or to report content that should be removed, write to <email></email>."
     }
   },
   "privacy": {
-    "title": "Privacy Policy",
-    "projectName": "Project Name",
-    "purpose": "Purpose",
-    "purposeDescription": "is a modern web app for reporting and tracking public transport disruptions. We are committed to protecting your privacy and ensuring transparency in how we handle data.",
-    "transparency": "Transparency",
-    "transparencyDescription": "We believe in complete transparency about our data practices. This policy explains what data we collect, how we use it, and your rights regarding your data.",
-    "dataCollection": {
-      "title": "Data Collection",
-      "what": "What We Collect",
-      "whatDescription": "We collect minimal data necessary for the app's functionality. This includes disruption reports, votes, and basic analytics. No personal data is collected.",
-      "analytics": "Analytics",
-      "analyticsDescription": "We use anonymous analytics to understand how the app is used and to improve its functionality. This data cannot be used to identify individual users."
+    "title": "Privacy policy",
+    "summary": {
+      "title": "In short",
+      "p1": "<volr></volr> has no accounts, no analytics, no advertising and no tracking cookies. We only store the reports you choose to post, and they are deleted automatically within a few hours."
     },
-    "openSource": {
-      "title": "Open Source",
-      "transparency": "Code Transparency",
-      "transparencyDescription": "Our entire codebase is open source and available on",
-      "verification": "You can verify our data handling practices by reviewing the source code."
+    "reports": {
+      "title": "Reports you post",
+      "p1": "When you report a disruption, we store the city, line, stop, your optional comment, the reliability score and when the report was created and last updated. When you vote, we store your vote with your anonymous voter ID.",
+      "p2": "We don’t store anything that identifies who posted a report. Reports are deleted automatically 4 hours after their last “still happening” vote (or after creation), or as soon as their reliability score reaches −10.",
+      "p3": "Reports are public. Please don’t include personal information in comments."
     },
-    "userResponsibility": {
-      "title": "User Responsibility",
-      "content": "Content",
-      "contentDescription": "Users are responsible for the content they submit. Please review our",
-      "terms": "Terms of Use"
+    "device": {
+      "title": "Stored on your device",
+      "p1": "The site stores a few values in your browser:",
+      "items": {
+        "i1": "<b>Selected city</b> and <b>theme</b> (local storage, never sent to us)",
+        "i2": "<b>Language</b> (<b>NEXT_LOCALE</b> cookie), so the server shows the right language",
+        "i3": "<b>Anonymous voter ID</b> (<b>volr_voter</b> cookie, 30 days): a random code created when you first vote, so you can only vote once per report and can change or undo your vote. It is not linked to you in any way."
+      },
+      "p2": "These are strictly necessary for the site to work or to prevent abuse, so no consent banner is needed. You can delete them at any time in your browser settings."
+    },
+    "technical": {
+      "title": "Technical data",
+      "p1": "Like any website, our hosting providers receive technical information such as your IP address and browser type when you load a page. They use it to deliver the site, keep it secure and keep short-lived logs.",
+      "p2": "To prevent abuse (spam, vote manipulation), our server turns your IP address into a hash using a key that changes every day. The hash cannot be turned back into your IP, and hashes from different days cannot be linked. It is stored with your votes, which are deleted with the report, and in a rate-limiting log that is deleted within 48 hours. Your IP address itself is never stored in our database."
+    },
+    "providers": {
+      "title": "Service providers",
+      "p1": "We rely on two providers, who process data on our behalf:",
+      "items": {
+        "i1": "<vercel>Vercel</vercel> hosts the website",
+        "i2": "<supabase>Supabase</supabase> hosts the database of reports"
+      },
+      "p2": "They may process data outside the European Union, under the safeguards provided by their own data processing agreements."
+    },
+    "rights": {
+      "title": "Your rights",
+      "p1": "Because reports are anonymous, we usually cannot tell which ones are yours. If you want a report removed, or have any question about your data, contact us and we will help.",
+      "p2": "You can also file a complaint with the French data protection authority, the <cnil>CNIL</cnil>."
     },
     "contact": {
       "title": "Contact",
-      "description": "For any privacy-related questions or concerns, please contact us at"
-    },
-    "lastUpdated": {
-      "title": "Last Updated",
-      "date": "14 June 2025"
+      "p1": "For any privacy question, write to <email></email>. The source code is public on <github>GitHub</github>, so you can check exactly what the site does."
     }
   },
   "terms": {
-    "title": "Terms of Use",
-    "projectName": "Project Name",
-    "purpose": "Purpose",
-    "purposeDescription": "is a platform for reporting and tracking public transport disruptions. By using our service, you agree to these terms.",
-    "acceptance": {
-      "title": "Acceptance of Terms",
-      "byUsing": "By Using the Service",
-      "byUsingDescription": "By accessing or using volr, you agree to be bound by these Terms of Use and all applicable laws and regulations.",
-      "changes": "Changes to Terms",
-      "changesDescription": "We reserve the right to modify these terms at any time. Your continued use of the service after any changes indicates your acceptance of the new terms."
+    "title": "Terms of use",
+    "service": {
+      "title": "The service",
+      "p1": "<volr></volr> is a free, community-driven service for sharing public transport disruptions. It requires no account. By using it, you accept these terms.",
+      "p2": "Reports are written by other users and are not official. <volr></volr> is not affiliated with any transport operator. Always check official sources before travelling."
     },
-    "useOfService": {
-      "title": "Use of Service",
-      "accuracy": "Accuracy of Information",
-      "accuracyDescription": "You agree to provide accurate and truthful information when reporting disruptions. False or misleading reports may result in account termination.",
-      "prohibited": "Prohibited Activities",
-      "prohibitedDescription": "You may not use the service for any illegal or unauthorized purpose, or in any way that could damage or impair the service."
+    "acceptableUse": {
+      "title": "Acceptable use",
+      "p1": "When using <volr></volr>, you agree not to:",
+      "items": {
+        "i1": "Post reports you know to be false or misleading",
+        "i2": "Post offensive, discriminatory or illegal content",
+        "i3": "Post personal information about anyone",
+        "i4": "Spam, manipulate votes or flood the service with automated requests",
+        "i5": "Try to disrupt, overload or break into the service"
+      }
     },
-    "userContent": {
-      "title": "User Content",
-      "ownership": "Ownership",
-      "ownershipDescription": "You retain ownership of any content you submit to the service. However, you grant us a license to use, modify, and display this content.",
-      "license": "License",
-      "licenseDescription": "By submitting content, you grant us a worldwide, non-exclusive, royalty-free license to use, reproduce, and distribute your content."
+    "moderation": {
+      "title": "Moderation",
+      "p1": "Reports are removed automatically after a few hours or when the community votes them down. We may also remove any report, or limit access to the service, at any time and without notice, especially in case of abuse."
     },
-    "termination": {
-      "title": "Termination",
-      "rights": "Our Rights",
-      "rightsDescription": "We reserve the right to terminate or suspend your access to the service at any time, for any reason, without notice.",
-      "effect": "Effect of Termination",
-      "effectDescription": "Upon termination, your right to use the service will immediately cease, and you must cease all use of the service."
+    "content": {
+      "title": "Your content",
+      "p1": "By posting a report, you allow <volr></volr> to display it publicly on the service until it is removed. Only post content you have the right to share."
+    },
+    "liability": {
+      "title": "Liability",
+      "p1": "The service is provided “as is” and may be unavailable or contain errors. Its contributors are not liable for any damage resulting from its use, such as a missed train or a delayed journey.",
+      "p2": "You are responsible for the reports you post."
     },
     "changes": {
-      "title": "Changes to Terms",
-      "right": "Our Right to Change",
-      "rightDescription": "We reserve the right to modify these terms at any time. We will notify users of any material changes.",
-      "notification": "Notification",
-      "notificationDescription": "We will notify you of any changes by posting the new terms on this page and updating the 'Last Updated' date."
+      "title": "Changes",
+      "p1": "We may update these terms. The date at the top of this page shows when they last changed. Continuing to use the service means you accept the updated terms."
+    },
+    "law": {
+      "title": "Applicable law",
+      "p1": "These terms are governed by French law."
     },
     "contact": {
       "title": "Contact",
-      "description": "If you have any questions about these Terms, please contact us at"
-    },
-    "lastUpdated": {
-      "title": "Last Updated",
-      "date": "14 June 2025"
+      "p1": "Questions about these terms? Write to <email></email>. See also our <privacy>privacy policy</privacy>."
     }
+  },
+  "errors": {
+    "loadTransportData": "Could not load lines. Please try again.",
+    "loadStations": "Could not load stations. Please try again.",
+    "unexpected": "Something went wrong. Please try again."
   }
 }
