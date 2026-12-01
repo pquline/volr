@@ -1,75 +1,124 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { logger } from '@/lib/logger';
+import { getClientIp, getOrCreateVoterId, hashIp, setVoterCookie } from '@/lib/client-id';
+import { rateLimit } from '@/lib/rate-limit';
+import { activeReportsFilter } from '@/lib/retention';
 import { z } from 'zod';
 
+/**
+ * Several people can share one IP (mobile carriers, public Wi-Fi), so this is
+ * a cap rather than "one vote per IP". It stops someone from clearing cookies
+ * and voting over and over on the same report.
+ */
+const MAX_VOTES_PER_IP_PER_REPORT = 5;
+
 const voteSchema = z.object({
-  voteType: z.enum(['up', 'down', 'remove']),
-  previousVote: z.enum(['up', 'down']).optional()
+  /** The vote the user wants to have on this report; null removes it. */
+  vote: z.enum(['up', 'down']).nullable(),
 });
+
+const toValue = (vote: 'up' | 'down' | null) => (vote === 'up' ? 1 : vote === 'down' ? -1 : 0);
+const toVote = (value: number) => (value > 0 ? 'up' : value < 0 ? 'down' : null);
+
+class VoteError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
 
 export async function POST(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  try {
-    const params = await context.params;
-    const parsedId = parseInt(params.id);
-    if (isNaN(parsedId)) {
-      return NextResponse.json(
-        { error: 'Invalid ID format' },
-        { status: 400 }
-      );
-    }
+  const { id } = await context.params;
+  const entryId = Number.parseInt(id, 10);
+  if (Number.isNaN(entryId)) {
+    return NextResponse.json({ error: 'Invalid ID format' }, { status: 400 });
+  }
 
-    const body = await request.json();
-    const validationResult = voteSchema.safeParse(body);
+  const parsed = voteSchema.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) {
+    return NextResponse.json({ error: 'Invalid vote' }, { status: 400 });
+  }
 
-    if (!validationResult.success) {
-      return NextResponse.json(
-        { error: 'Invalid accuracy update type' },
-        { status: 400 }
-      );
-    }
+  const { voterId, isNew } = getOrCreateVoterId(request);
+  const ipHash = hashIp(getClientIp(request));
+  const newValue = toValue(parsed.data.vote);
 
-    const { voteType, previousVote } = validationResult.data;
-    let voteValue = 0;
+  if (!(await rateLimit('vote', ipHash))) {
+    return NextResponse.json({ error: 'Too many votes. Please try again later.' }, { status: 429 });
+  }
 
-    if (voteType === 'up') {
-      if (previousVote === 'down') {
-        // Changing from downvote to upvote: remove -1 and add +1 = +2
-        voteValue = 2;
-      } else {
-        voteValue = 1;
-      }
-    } else if (voteType === 'down') {
-      if (previousVote === 'up') {
-        // Changing from upvote to downvote: remove +1 and add -1 = -2
-        voteValue = -2;
-      } else {
-        voteValue = -1;
-      }
-    } else if (voteType === 'remove' && previousVote) {
-      // If removing a vote, decrement by the opposite of the previous vote
-      voteValue = previousVote === 'up' ? -1 : 1;
-    }
+  const castVote = () =>
+    prisma.$transaction(
+      async (tx) => {
+        const entry = await tx.entry.findFirst({
+          where: { id: entryId, ...activeReportsFilter() },
+          select: { votes: true, updatedAt: true },
+        });
+        if (!entry) throw new VoteError(404, 'Report not found or expired');
 
-    const updatedEntry = await prisma.entry.update({
-      where: { id: parsedId },
-      data: {
-        votes: {
-          increment: voteValue
-        },
-        updatedAt: new Date()
-      }
-    });
+        const existing = await tx.vote.findUnique({
+          where: { entryId_voterId: { entryId, voterId } },
+        });
+        const oldValue = existing?.value ?? 0;
+        if (oldValue === newValue) return { votes: entry.votes, myVote: toVote(newValue) };
 
-    return NextResponse.json(updatedEntry);
-  } catch (error) {
-    logger.error('Error voting on disruption:', error);
-    return NextResponse.json(
-      { error: 'Failed to update accuracy' },
-      { status: 500 }
+        if (!existing) {
+          const fromSameIp = await tx.vote.count({ where: { entryId, ipHash } });
+          if (fromSameIp >= MAX_VOTES_PER_IP_PER_REPORT) {
+            throw new VoteError(429, 'Too many votes from your network on this report');
+          }
+        }
+
+        if (newValue === 0) {
+          await tx.vote.delete({ where: { entryId_voterId: { entryId, voterId } } });
+        } else {
+          await tx.vote.upsert({
+            where: { entryId_voterId: { entryId, voterId } },
+            create: { entryId, voterId, value: newValue, ipHash },
+            update: { value: newValue, ipHash },
+          });
+        }
+
+        const updated = await tx.entry.update({
+          where: { id: entryId },
+          data: {
+            votes: { increment: newValue - oldValue },
+            // Only a new "still happening" vote extends the report's lifetime.
+            // updatedAt is @updatedAt, so keep the old value explicitly otherwise.
+            updatedAt: newValue === 1 ? new Date() : entry.updatedAt,
+          },
+          select: { votes: true },
+        });
+        return { votes: updated.votes, myVote: toVote(newValue) };
+      },
+      { isolationLevel: Prisma.TransactionIsolationLevel.Serializable }
     );
+
+  try {
+    let result;
+    try {
+      result = await castVote();
+    } catch (error) {
+      // Two votes at the same moment: Postgres aborts one, retry it once
+      if (error instanceof Prisma.PrismaClientKnownRequestError && ['P2034', 'P2002'].includes(error.code)) {
+        result = await castVote();
+      } else {
+        throw error;
+      }
+    }
+
+    const response = NextResponse.json(result);
+    if (isNew) setVoterCookie(response, voterId);
+    return response;
+  } catch (error) {
+    if (error instanceof VoteError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
+    logger.error('Error voting on disruption:', error);
+    return NextResponse.json({ error: 'Failed to record vote' }, { status: 500 });
   }
 }

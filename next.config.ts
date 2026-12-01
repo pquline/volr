@@ -8,11 +8,7 @@ const config = withNextIntl(
     dest: 'public',
     register: true,
     skipWaiting: true,
-  })({
-    images: {
-      domains: ['images.unsplash.com'],
-    },
-  })
+  })({})
 );
 
 export default config;
