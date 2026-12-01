@@ -8,7 +8,8 @@
     "optional": "facultatif",
     "sending": "Envoi…",
     "notFoundHint": "La page que vous cherchez n'existe pas ou a été déplacée.",
-    "lastUpdated": "Dernière mise à jour : {date}"
+    "lastUpdated": "Dernière mise à jour : {date}",
+    "close": "Fermer"
   },
   "navigation": {
     "about": "À propos",
@@ -112,8 +113,7 @@
         "tramway": "Tramway",
         "bus": "Bus"
       }
-    },
-    "cta": "Signaler"
+    }
   },
   "about": {
     "title": "À propos de <volr></volr>",

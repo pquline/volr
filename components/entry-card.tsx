@@ -96,7 +96,7 @@ export function EntryCard({ entry, isLoading = false, index = 0, onRefresh }: En
       style={{ "--i": Math.min(index, 10) } as React.CSSProperties}
     >
       <CardContent className="flex items-stretch gap-4 p-4">
-        <div className="min-w-0 flex-1 space-y-2">
+        <div className="flex min-w-0 flex-1 flex-col justify-center gap-2">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5 rounded-md bg-primary/10 px-2 py-0.5 font-mono font-semibold text-primary dark:text-tertiary">
               <LineIcon className="h-3.5 w-3.5" aria-hidden />

@@ -8,7 +8,8 @@
     "notFound": "Page not found",
     "notFoundHint": "The page you're looking for doesn't exist or has moved.",
     "backToHome": "Back to home",
-    "lastUpdated": "Last updated: {date}"
+    "lastUpdated": "Last updated: {date}",
+    "close": "Close"
   },
   "navigation": {
     "about": "About",
@@ -112,8 +113,7 @@
         "tramway": "Tramway",
         "bus": "Bus"
       }
-    },
-    "cta": "Report"
+    }
   },
   "about": {
     "title": "About <volr></volr>",
