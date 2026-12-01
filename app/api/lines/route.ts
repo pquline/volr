@@ -26,13 +26,6 @@ async function handler(request: Request) {
           city: formattedCity,
           ...(name && { name })
         },
-        include: {
-          entries: {
-            orderBy: {
-              createdAt: 'desc'
-            }
-          }
-        },
         orderBy: {
           order: 'asc'
         }

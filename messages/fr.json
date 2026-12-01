@@ -1,36 +1,27 @@
 {
   "common": {
-    "loading": "Chargement...",
+    "loading": "Chargement…",
     "error": "Une erreur est survenue",
-    "retry": "Réessayer",
-    "save": "Enregistrer",
-    "cancel": "Annuler",
-    "delete": "Supprimer",
-    "edit": "Modifier",
-    "search": "Rechercher",
-    "noResults": "Aucun résultat trouvé",
-    "confirm": "Confirmer",
-    "required": "Requis",
     "notFound": "Page non trouvée",
-    "backToHome": "Retour à l'accueil"
+    "backToHome": "Retour à l'accueil",
+    "back": "Retour",
+    "optional": "facultatif",
+    "sending": "Envoi…",
+    "notFoundHint": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "lastUpdated": "Dernière mise à jour : {date}",
+    "close": "Fermer"
   },
   "navigation": {
-    "home": "Accueil",
     "about": "À propos",
-    "contact": "Contact",
-    "settings": "Paramètres",
     "legalMentions": "Mentions légales",
     "privacyPolicy": "Confidentialité",
     "termsOfUse": "Conditions d'utilisation",
     "madeWith": "made with",
     "on": "on",
-    "noRightsReserved": "Pas de droits réservés."
+    "noRightsReserved": "Aucun droit réservé."
   },
   "language": {
-    "switch": "Changer de langue",
-    "current": "Langue actuelle",
-    "title": "Langue",
-    "change": "Changer de langue"
+    "title": "Langue"
   },
   "theme": {
     "title": "Thème",
@@ -39,8 +30,7 @@
     "system": "Système"
   },
   "settings": {
-    "title": "Paramètres",
-    "accessibility": "Accessibilité"
+    "title": "Paramètres"
   },
   "city": {
     "select": "Sélectionner une ville",
@@ -49,229 +39,255 @@
     "rennes": "Rennes"
   },
   "disruptions": {
-    "title": "Perturbations Signalées",
-    "loading": "Chargement des perturbations...",
-    "filter": "Filtrer par ligne ou station...",
+    "title": "Perturbations signalées",
+    "loading": "Chargement des perturbations…",
     "sort": {
       "title": "Trier par",
       "byLine": "Ligne",
-      "byStation": "Station",
-      "byVotes": "Score de précision"
+      "byStation": "Arrêt",
+      "byVotes": "Fiabilité"
     },
     "search": {
-      "placeholder": "Filtrer par ligne ou station..."
+      "placeholder": "Filtrer par ligne ou arrêt…"
     },
     "noResults": "Aucune perturbation ne correspond à votre recherche",
     "noDisruptions": "Aucune perturbation signalée",
     "card": {
-      "station": "Station",
       "line": "Ligne {line}",
-      "lastUpdated": "Dernière mise à jour",
-      "comment": "Commentaire",
-      "accuracyScore": "Score de précision",
-      "actions": "Actualiser",
-      "confirm": "Confirmer",
-      "delete": "Supprimer"
-    },
-    "update": {
-      "success": "Perturbation mise à jour avec succès !",
-      "error": "Échec de la mise à jour de la perturbation"
-    },
-    "delete": {
-      "title": "Supprimer l'entrée",
-      "description": "Êtes-vous sûr de vouloir supprimer cette entrée ? Cette action ne peut pas être annulée.",
-      "success": "Perturbation supprimée avec succès !",
-      "error": "Échec de la suppression de la perturbation"
-    },
-    "confirm": {
-      "title": "Confirmer l'entrée",
-      "description": "Êtes-vous sûr de vouloir confirmer cette entrée ? Cette action ne peut pas être annulée."
+      "reliability": "Fiabilité : votes « toujours d’actualité » moins votes « terminé »"
     },
     "vote": {
-      "upvote": "Voter pour",
-      "downvote": "Voter contre",
-      "removeUpvote": "Retirer le vote pour",
-      "removeDownvote": "Retirer le vote contre",
-      "upSuccess": "Vote positif enregistré !",
-      "downSuccess": "Vote négatif enregistré !",
-      "removeSuccess": "Vote supprimé avec succès !",
-      "removeError": "Échec de la suppression du vote",
-      "error": "Échec de la mise à jour du score de précision"
-    }
+      "upvote": "Toujours d’actualité",
+      "downvote": "Terminé ou inexact",
+      "removeUpvote": "Annuler « toujours d’actualité »",
+      "removeDownvote": "Annuler « terminé ou inexact »",
+      "upSuccess": "Merci, signalé comme toujours d’actualité",
+      "downSuccess": "Merci, signalé comme terminé",
+      "removeSuccess": "Vote retiré",
+      "removeError": "Impossible de retirer votre vote",
+      "error": "Impossible d’enregistrer votre vote",
+      "tooMany": "Trop de votes. Merci de réessayer plus tard.",
+      "expired": "Ce signalement a expiré."
+    },
+    "noDisruptionsHint": "Tout roule pour le moment. Un problème ? Signalez-le."
   },
   "report": {
-    "title": "Signaler Une Perturbation",
+    "title": "Signaler une perturbation",
     "form": {
       "labels": {
         "line": "Ligne",
         "station": "Station",
+        "stop": "Arrêt",
+        "stationOrStop": "Arrêt ou station",
         "comment": "Commentaire"
       },
       "placeholders": {
-        "line": "Sélectionner une ligne...",
-        "station": "Sélectionner une station...",
-        "comment": "Entrez un commentaire optionnel décrivant la perturbation..."
+        "line": "Sélectionner une ligne",
+        "station": "Sélectionner une station",
+        "stop": "Sélectionner un arrêt",
+        "stationOrStop": "Choisissez d’abord une ligne",
+        "customLine": "Nom de la ligne",
+        "custom": {
+          "station": "Nom de la station",
+          "stop": "Nom de l’arrêt",
+          "stationOrStop": "Nom de l’arrêt ou de la station"
+        },
+        "comment": "ex. : quai dir. La Défense, sortie 2"
       },
       "validation": {
-        "line": "Veuillez sélectionner une ligne ou entrer une ligne personnalisée",
-        "station": "Veuillez sélectionner une station ou entrer une station personnalisée",
-        "comment": "Le commentaire doit faire moins de 40 caractères"
+        "line": "Veuillez sélectionner ou saisir une ligne",
+        "stationOrStop": "Veuillez sélectionner ou saisir un arrêt ou une station",
+        "comment": "40 caractères maximum"
       },
-      "submit": "Envoyer",
-      "success": "Perturbation signalée avec succès !",
+      "submit": "Signaler",
+      "success": "Perturbation signalée. Merci !",
       "error": {
-        "noCity": "Veuillez d'abord sélectionner une ville",
-        "submit": "Échec de l'envoi de la perturbation"
+        "submit": "Impossible d'envoyer le signalement",
+        "tooMany": "Vous avez publié plusieurs signalements en peu de temps. Merci de patienter quelques minutes."
+      },
+      "otherLine": "Autre (non listée)",
+      "otherStation": "Autre (non listé)",
+      "lineTypes": {
+        "metro": "Métro",
+        "rer": "RER",
+        "tramway": "Tramway",
+        "bus": "Bus"
       }
     }
   },
   "about": {
-    "title": "À propos de",
-    "description": "est une application web moderne pour signaler et suivre les perturbations des transports en commun. Les utilisateurs peuvent ajouter et consulter les rapports de perturbation pour différentes villes et lignes. Aucune donnée personnelle n'est collectée.",
-    "openSource": "Open source et gratuit pour tous.",
+    "title": "À propos de <volr></volr>",
+    "intro": {
+      "title": "Qu’est-ce que volr ?",
+      "p1": "<volr></volr> permet aux voyageurs de signaler les perturbations des transports en commun en temps réel et de consulter celles signalées par les autres, ligne par ligne et arrêt par arrêt.",
+      "p2": "C’est gratuit, open source et sans compte."
+    },
     "features": {
       "title": "Fonctionnalités",
-      "list": "Signalement en temps réel des perturbations des lignes et stations de transport en commun,Support multi-villes,Recherche et filtrage par ligne ou station,Vote sur la précision des rapports,Suppression automatique des rapports après une période d'inactivité,Design responsive pour mobile et desktop,Aucune authentification requise ; ouvert à tous les utilisateurs,Mode sombre"
+      "items": {
+        "i1": "Signalez une perturbation sur n’importe quelle ligne de métro, RER, tram ou bus en quelques secondes",
+        "i2": "Paris, Marseille et Rennes disponibles",
+        "i3": "Recherche et tri par ligne, arrêt ou fiabilité",
+        "i4": "Votes de la communauté pour confirmer ou écarter un signalement",
+        "i5": "Les signalements expirent automatiquement, la liste reste à jour",
+        "i6": "La liste s’actualise toute seule tant que la page est ouverte",
+        "i7": "Sur mobile comme sur ordinateur, en mode clair ou sombre"
+      }
     },
     "voting": {
-      "title": "Vote & Score de précision",
-      "description": "Chaque rapport de perturbation a un score de précision basé sur les votes de la communauté :",
-      "list": "Tout le monde peut voter pour ou contre un rapport,Le score est affiché sous forme de badge \"Score de précision\" sur chaque rapport,Les rapports avec une très faible précision sont automatiquement supprimés pour maintenir la liste pertinente"
-    },
-    "tech": {
-      "title": "Stack technique",
-      "framework": "Framework",
-      "language": "Langage",
-      "database": "Base de données",
-      "styling": "Style",
-      "forms": "Formulaires",
-      "notifications": "Notifications"
+      "title": "Votes et fiabilité",
+      "p1": "Chaque signalement a un score de fiabilité que tout le monde peut faire évoluer :",
+      "items": {
+        "i1": "<b>▲ Toujours d’actualité</b> ajoute un point et prolonge un peu la durée de vie du signalement",
+        "i2": "<b>▼ Terminé ou inexact</b> retire un point",
+        "i3": "Un vote par personne et par signalement ; cliquez à nouveau sur votre vote pour l’annuler",
+        "i4": "Les signalements sont supprimés 4 heures après leur publication ou leur dernière confirmation, ou dès que leur score atteint −10"
+      }
     },
     "privacy": {
       "title": "Confidentialité",
-      "description": "Aucune donnée personnelle n'est collectée ou stockée. Seules les données de perturbation (ville, ligne, station, commentaire, votes) sont enregistrées. Les rapports sont automatiquement supprimés après une période d'inactivité."
+      "p1": "Pas de compte, pas de pistage, pas de publicité. Les signalements sont anonymes et supprimés automatiquement. Tous les détails dans la <privacy>politique de confidentialité</privacy>."
+    },
+    "tech": {
+      "title": "Stack technique",
+      "items": {
+        "i1": "<nextjs>Next.js</nextjs> et <typescript>TypeScript</typescript>",
+        "i2": "<postgres>PostgreSQL</postgres> avec <prisma>Prisma</prisma>, hébergé sur <supabase>Supabase</supabase>",
+        "i3": "<shadcn>shadcn/ui</shadcn> et <tailwind>Tailwind CSS</tailwind>",
+        "i4": "Hébergé sur <vercel>Vercel</vercel>",
+        "i5": "Code source sur <github>GitHub</github>"
+      }
     },
     "contact": {
-      "title": "Contact & Contribution",
-      "openSource": "Open source",
-      "email": "Contact"
-    },
-    "lastUpdated": {
-      "title": "Dernière mise à jour",
-      "date": "14 juin 2025"
+      "title": "Contact et contribution",
+      "p1": "Un bug ou une idée ? Ouvrez une issue ou une pull request sur <github>GitHub</github>.",
+      "p2": "Vous pouvez aussi écrire à <email></email>."
     }
   },
   "legal": {
     "title": "Mentions légales",
-    "projectName": "Nom du projet",
-    "license": "Licence",
-    "licenseDescription": "Ce projet est open source et distribué sous les termes de la",
-    "sourceCode": "Code source",
-    "sourceCodeDescription": "Le code source est publiquement disponible sur",
+    "publisher": {
+      "title": "Éditeur",
+      "p1": "<volr></volr> est un projet open source édité à titre non professionnel par ses <contributors>contributeurs</contributors>.",
+      "p2": "Contact : <email></email>"
+    },
     "hosting": {
       "title": "Hébergement",
-      "provider": "Fournisseur d'hébergement"
+      "p1": "<b>Site web :</b> <vercel>Vercel Inc.</vercel>, 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.",
+      "p2": "<b>Base de données :</b> <supabase>Supabase Inc.</supabase>, 970 Toa Payoh North #07-04, Singapour 318992."
     },
-    "contributors": {
-      "title": "Contributeurs",
-      "description": "Ce projet est maintenu par ses contributeurs. Pour une liste des contributeurs, visitez la",
-      "link": "page des contributeurs"
+    "license": {
+      "title": "Licence",
+      "p1": "Le code source est distribué sous <license>licence MIT</license> : chacun peut l’utiliser, le modifier et le partager.",
+      "p2": "Il est disponible publiquement sur <github>GitHub</github>, et les contributions sont les bienvenues."
+    },
+    "intellectualProperty": {
+      "title": "Propriété intellectuelle",
+      "p1": "Les noms de lignes et de stations sont utilisés à titre informatif et appartiennent à leurs propriétaires respectifs.",
+      "p2": "<volr></volr> est un projet indépendant, sans lien avec un quelconque opérateur ou autorité de transport (RATP, SNCF, Île-de-France Mobilités, RTM, STAR…)."
     },
     "liability": {
       "title": "Responsabilité",
-      "description": "Ce projet est fourni \"tel quel\", sans garantie d'aucune sorte, expresse ou implicite, y compris, mais sans s'y limiter, les garanties de qualité marchande, d'adéquation à un usage particulier et de non-violation. En aucun cas, les contributeurs ou les détenteurs du droit d'auteur ne seront responsables de toute réclamation, dommage ou autre responsabilité, que ce soit dans une action de contrat, de délit ou autre, découlant de, en relation avec ou en rapport avec le logiciel ou l'utilisation ou d'autres transactions dans le logiciel."
+      "p1": "Les signalements sont rédigés par les utilisateurs et ne sont pas vérifiés. <volr></volr> est fourni « tel quel », sans aucune garantie, et ses contributeurs ne peuvent être tenus responsables des décisions prises sur la base de son contenu. Vérifiez toujours les informations officielles de votre opérateur avant de partir."
     },
     "contact": {
       "title": "Contact",
-      "description": "Pour toute question ou suggestion, contactez-nous par email :"
-    },
-    "lastUpdated": {
-      "title": "Dernière mise à jour",
-      "date": "14 juin 2025"
+      "p1": "Pour toute question, ou pour signaler un contenu à retirer, écrivez à <email></email>."
     }
   },
   "privacy": {
     "title": "Politique de confidentialité",
-    "projectName": "Nom du projet",
-    "purpose": "Objectif",
-    "purposeDescription": "est une application web moderne pour signaler et suivre les perturbations des transports publics. Nous nous engageons à protéger votre vie privée et à assurer la transparence dans le traitement des données.",
-    "transparency": "Transparence",
-    "transparencyDescription": "Nous croyons en une transparence totale de nos pratiques en matière de données. Cette politique explique quelles données nous collectons, comment nous les utilisons et vos droits concernant vos données.",
-    "dataCollection": {
-      "title": "Collecte de données",
-      "what": "Ce que nous collectons",
-      "whatDescription": "Nous collectons un minimum de données nécessaires au fonctionnement de l'application. Cela inclut les signalements de perturbations, les votes et les analyses de base. Aucune donnée personnelle n'est collectée.",
-      "analytics": "Analyses",
-      "analyticsDescription": "Nous utilisons des analyses anonymes pour comprendre comment l'application est utilisée et améliorer ses fonctionnalités. Ces données ne peuvent pas être utilisées pour identifier des utilisateurs individuels."
+    "summary": {
+      "title": "En bref",
+      "p1": "<volr></volr> n’a ni compte, ni outil d’analyse, ni publicité, ni cookie de pistage. Nous ne stockons que les signalements que vous choisissez de publier, et ils sont supprimés automatiquement en quelques heures."
     },
-    "openSource": {
-      "title": "Open Source",
-      "transparency": "Transparence du code",
-      "transparencyDescription": "Notre code source complet est open source et disponible sur",
-      "verification": "Vous pouvez vérifier nos pratiques de traitement des données en examinant le code source."
+    "reports": {
+      "title": "Les signalements que vous publiez",
+      "p1": "Lorsque vous signalez une perturbation, nous enregistrons la ville, la ligne, l’arrêt, votre commentaire facultatif, le score de fiabilité ainsi que les dates de création et de dernière mise à jour. Lorsque vous votez, nous enregistrons votre vote avec votre identifiant de vote anonyme.",
+      "p2": "Nous ne stockons rien qui permette d’identifier l’auteur d’un signalement. Les signalements sont supprimés automatiquement 4 heures après leur création ou leur dernier vote « toujours d’actualité », ou dès que leur score de fiabilité atteint −10.",
+      "p3": "Les signalements sont publics. Merci de ne pas inclure d’informations personnelles dans les commentaires."
     },
-    "userResponsibility": {
-      "title": "Responsabilité de l'utilisateur",
-      "content": "Contenu",
-      "contentDescription": "Les utilisateurs sont responsables du contenu qu'ils soumettent. Veuillez consulter nos",
-      "terms": "Conditions d'utilisation"
+    "device": {
+      "title": "Stocké sur votre appareil",
+      "p1": "Le site enregistre quelques valeurs dans votre navigateur :",
+      "items": {
+        "i1": "<b>Ville sélectionnée</b> et <b>thème</b> (stockage local, jamais envoyés)",
+        "i2": "<b>Langue</b> (cookie <b>NEXT_LOCALE</b>), pour que le serveur affiche la bonne langue",
+        "i3": "<b>Identifiant de vote anonyme</b> (cookie <b>volr_voter</b>, 30 jours) : un code aléatoire créé lors de votre premier vote, pour que vous ne votiez qu’une fois par signalement et puissiez modifier ou annuler votre vote. Il n’est lié à aucune information vous concernant."
+      },
+      "p2": "Ces données sont strictement nécessaires au fonctionnement du site ou à la prévention des abus : aucun bandeau de consentement n’est donc requis. Vous pouvez les supprimer à tout moment depuis les paramètres de votre navigateur."
+    },
+    "technical": {
+      "title": "Données techniques",
+      "p1": "Comme pour tout site web, nos hébergeurs reçoivent des informations techniques telles que votre adresse IP et le type de navigateur lorsque vous chargez une page. Elles servent à diffuser le site, à le sécuriser et à tenir des journaux de courte durée.",
+      "p2": "Pour prévenir les abus (spam, manipulation des votes), notre serveur transforme votre adresse IP en une empreinte calculée avec une clé qui change chaque jour. Cette empreinte ne permet pas de retrouver votre adresse IP, et les empreintes de jours différents ne peuvent pas être reliées entre elles. Elle est conservée avec vos votes, supprimés en même temps que le signalement, et dans un journal anti-abus effacé sous 48 heures. Votre adresse IP elle-même n’est jamais enregistrée dans notre base de données."
+    },
+    "providers": {
+      "title": "Prestataires",
+      "p1": "Nous faisons appel à deux prestataires, qui traitent des données pour notre compte :",
+      "items": {
+        "i1": "<vercel>Vercel</vercel> héberge le site",
+        "i2": "<supabase>Supabase</supabase> héberge la base de données des signalements"
+      },
+      "p2": "Ils peuvent traiter des données hors de l’Union européenne, avec les garanties prévues par leurs propres accords de traitement des données."
+    },
+    "rights": {
+      "title": "Vos droits",
+      "p1": "Les signalements étant anonymes, nous ne pouvons généralement pas savoir lesquels sont les vôtres. Si vous souhaitez faire retirer un signalement, ou pour toute question sur vos données, contactez-nous.",
+      "p2": "Vous pouvez également adresser une réclamation à la <cnil>CNIL</cnil>."
     },
     "contact": {
       "title": "Contact",
-      "description": "Pour toute question ou préoccupation relative à la confidentialité, veuillez nous contacter à"
-    },
-    "lastUpdated": {
-      "title": "Dernière mise à jour",
-      "date": "14 juin 2025"
+      "p1": "Pour toute question relative à la confidentialité, écrivez à <email></email>. Le code source est public sur <github>GitHub</github> : vous pouvez vérifier exactement ce que fait le site."
     }
   },
   "terms": {
-    "title": "Conditions d'utilisation",
-    "projectName": "Nom du projet",
-    "purpose": "Objectif",
-    "purposeDescription": "est une plateforme pour signaler et suivre les perturbations des transports publics. En utilisant notre service, vous acceptez ces conditions.",
-    "acceptance": {
-      "title": "Acceptation des conditions",
-      "byUsing": "En utilisant le service",
-      "byUsingDescription": "En accédant ou en utilisant volr, vous acceptez d'être lié par ces Conditions d'utilisation et toutes les lois et réglementations applicables.",
-      "changes": "Modifications des conditions",
-      "changesDescription": "Nous nous réservons le droit de modifier ces conditions à tout moment. Votre utilisation continue du service après toute modification indique votre acceptation des nouvelles conditions."
+    "title": "Conditions d’utilisation",
+    "service": {
+      "title": "Le service",
+      "p1": "<volr></volr> est un service gratuit et communautaire de partage des perturbations des transports en commun. Il ne nécessite aucun compte. En l’utilisant, vous acceptez ces conditions.",
+      "p2": "Les signalements sont rédigés par d’autres utilisateurs et n’ont rien d’officiel. <volr></volr> n’est affilié à aucun opérateur de transport. Vérifiez toujours les sources officielles avant de partir."
     },
-    "useOfService": {
-      "title": "Utilisation du service",
-      "accuracy": "Exactitude des informations",
-      "accuracyDescription": "Vous acceptez de fournir des informations exactes et véridiques lors du signalement des perturbations. Les signalements faux ou trompeurs peuvent entraîner la résiliation du compte.",
-      "prohibited": "Activités interdites",
-      "prohibitedDescription": "Vous ne pouvez pas utiliser le service à des fins illégales ou non autorisées, ou d'une manière qui pourrait endommager ou altérer le service."
+    "acceptableUse": {
+      "title": "Utilisation acceptable",
+      "p1": "En utilisant <volr></volr>, vous vous engagez à ne pas :",
+      "items": {
+        "i1": "Publier des signalements que vous savez faux ou trompeurs",
+        "i2": "Publier de contenu offensant, discriminatoire ou illégal",
+        "i3": "Publier d’informations personnelles sur qui que ce soit",
+        "i4": "Spammer, manipuler les votes ou inonder le service de requêtes automatisées",
+        "i5": "Tenter de perturber, surcharger ou pirater le service"
+      }
     },
-    "userContent": {
-      "title": "Contenu utilisateur",
-      "ownership": "Propriété",
-      "ownershipDescription": "Vous conservez la propriété de tout contenu que vous soumettez au service. Cependant, vous nous accordez une licence pour utiliser, modifier et afficher ce contenu.",
-      "license": "Licence",
-      "licenseDescription": "En soumettant du contenu, vous nous accordez une licence mondiale, non exclusive et gratuite pour utiliser, reproduire et distribuer votre contenu."
+    "moderation": {
+      "title": "Modération",
+      "p1": "Les signalements sont supprimés automatiquement après quelques heures ou lorsque la communauté vote contre. Nous pouvons aussi retirer un signalement, ou limiter l’accès au service, à tout moment et sans préavis, notamment en cas d’abus."
     },
-    "termination": {
-      "title": "Résiliation",
-      "rights": "Nos droits",
-      "rightsDescription": "Nous nous réservons le droit de résilier ou de suspendre votre accès au service à tout moment, pour quelque raison que ce soit, sans préavis.",
-      "effect": "Effet de la résiliation",
-      "effectDescription": "Lors de la résiliation, votre droit d'utiliser le service prendra fin immédiatement et vous devez cesser toute utilisation du service."
+    "content": {
+      "title": "Vos contenus",
+      "p1": "En publiant un signalement, vous autorisez <volr></volr> à l’afficher publiquement sur le service jusqu’à sa suppression. Ne publiez que des contenus que vous avez le droit de partager."
+    },
+    "liability": {
+      "title": "Responsabilité",
+      "p1": "Le service est fourni « tel quel » et peut être indisponible ou contenir des erreurs. Ses contributeurs ne sont pas responsables des dommages liés à son utilisation, comme un train manqué ou un trajet retardé.",
+      "p2": "Vous êtes responsable des signalements que vous publiez."
     },
     "changes": {
-      "title": "Modifications des conditions",
-      "right": "Notre droit de modifier",
-      "rightDescription": "Nous nous réservons le droit de modifier ces conditions à tout moment. Nous informerons les utilisateurs de toute modification importante.",
-      "notification": "Notification",
-      "notificationDescription": "Nous vous informerons de toute modification en publiant les nouvelles conditions sur cette page et en mettant à jour la date de 'Dernière mise à jour'."
+      "title": "Modifications",
+      "p1": "Nous pouvons modifier ces conditions. La date en haut de cette page indique leur dernière mise à jour. Continuer à utiliser le service vaut acceptation des conditions mises à jour."
+    },
+    "law": {
+      "title": "Droit applicable",
+      "p1": "Ces conditions sont régies par le droit français."
     },
     "contact": {
       "title": "Contact",
-      "description": "Si vous avez des questions concernant ces Conditions, veuillez nous contacter à"
-    },
-    "lastUpdated": {
-      "title": "Dernière mise à jour",
-      "date": "14 juin 2025"
+      "p1": "Une question sur ces conditions ? Écrivez à <email></email>. Consultez aussi notre <privacy>politique de confidentialité</privacy>."
     }
+  },
+  "errors": {
+    "loadTransportData": "Impossible de charger les lignes. Veuillez réessayer.",
+    "loadStations": "Impossible de charger les stations. Veuillez réessayer.",
+    "unexpected": "Une erreur est survenue. Veuillez réessayer."
   }
 }

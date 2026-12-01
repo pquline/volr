@@ -63,8 +63,30 @@ export default {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
+  		},
+  		keyframes: {
+  			'fade-in-up': {
+  				from: { opacity: '0', transform: 'translateY(8px)' },
+  				to: { opacity: '1', transform: 'translateY(0)' }
+  			},
+  			'fade-in': {
+  				from: { opacity: '0' },
+  				to: { opacity: '1' }
+  			},
+  			'pop': {
+  				'0%': { transform: 'scale(1)' },
+  				'50%': { transform: 'scale(1.18)' },
+  				'100%': { transform: 'scale(1)' }
+  			}
+  		},
+  		animation: {
+  			'fade-in-up': 'fade-in-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both',
+  			'fade-in': 'fade-in 0.3s ease-out both',
+  			'pop': 'pop 0.3s ease-out'
   		}
   	}
   },
+  // Apply hover: styles only on devices that can hover, so cards don't stay "lifted" after a tap
+  future: { hoverOnlyWhenSupported: true },
   plugins: [require("tailwindcss-animate")],
 } satisfies Config;

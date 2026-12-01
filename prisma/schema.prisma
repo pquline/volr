@@ -17,9 +17,9 @@ model Line {
   entries  Entry[]
   isCustom Boolean  @default(false)
 
+  @@unique([city, name])
   @@index([city])
   @@index([name])
-  @@unique([city, name])
 }
 
 model Entry {
@@ -33,9 +33,36 @@ model Entry {
   lineId    String
   lineName  String
   line      Line     @relation(fields: [lineId], references: [id])
+  ballots   Vote[]
 
   @@index([city])
   @@index([station])
   @@index([lineId])
   @@index([lineName])
+}
+
+/// One vote per report per anonymous voter. Deleted together with the report.
+model Vote {
+  entryId   Int
+  /// Random id from the httpOnly `volr_voter` cookie. Not linked to any person.
+  voterId   String
+  /// 1 = still happening, -1 = over or inaccurate
+  value     Int
+  /// HMAC of the voter's IP with a key that changes every day (see lib/client-id.ts)
+  ipHash    String
+  createdAt DateTime @default(now())
+  entry     Entry    @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@id([entryId, voterId])
+  @@index([entryId, ipHash])
+}
+
+/// Sliding-window rate limiting shared by all server instances. Old rows are
+/// removed by the cleanup job.
+model RateLimitHit {
+  id        BigInt   @id @default(autoincrement())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
 }

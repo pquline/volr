@@ -1,5 +1,3 @@
-'use server';
-
 import { z } from 'zod';
 
 const formSchema = z.object({
@@ -9,33 +7,28 @@ const formSchema = z.object({
   comment: z.string().max(40).optional(),
 });
 
+/**
+ * Called from the browser (not a server action) so rate limiting applies to
+ * the user's own IP rather than to the server's.
+ */
 export async function submitDisruption(data: z.infer<typeof formSchema>) {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
-
-    const response = await fetch(`${baseUrl}/api/disruptions`, {
+    const response = await fetch('/api/disruptions', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         city: data.city.charAt(0).toUpperCase() + data.city.slice(1),
         lineName: data.line,
         station: data.station,
-        comment: data.comment
+        comment: data.comment,
       }),
     });
 
     if (!response.ok) {
-      const errorData = await response.json().catch(() => null);
-      console.error('Error response:', errorData);
-      throw new Error(errorData?.error || 'Failed to submit disruption');
+      return { success: false as const, status: response.status };
     }
-
-    const result = await response.json();
-    return { success: true, data: result };
-  } catch (error) {
-    console.error('Error submitting disruption:', error);
-    return { success: false, error: error instanceof Error ? error.message : 'Failed to submit disruption' };
+    return { success: true as const, data: await response.json() };
+  } catch {
+    return { success: false as const, status: 0 };
   }
 }

@@ -5,6 +5,10 @@ export interface Disruption {
   last_edit: Date;
   comment: string | null;
   votes: number;
+  /** bus | metro | rer | tramway (undefined for custom lines) */
+  lineType?: string;
+  /** This browser's own vote, from the anonymous voter cookie */
+  myVote: 'up' | 'down' | null;
 }
 
 export async function fetchDisruptions(city: string): Promise<Disruption[]> {
@@ -25,7 +29,9 @@ export async function fetchDisruptions(city: string): Promise<Disruption[]> {
       line: entry.lineName,
       last_edit: entry.updatedAt,
       comment: entry.comment,
-      votes: entry.votes
+      votes: entry.votes,
+      lineType: entry.line?.isCustom ? undefined : entry.line?.type,
+      myVote: entry.myVote ?? null
     }));
   } catch (error) {
     console.error('Error fetching disruptions:', error);
