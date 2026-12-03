@@ -10,6 +10,12 @@
   Built with Next.js, TypeScript, and PostgreSQL.
 </p>
 
+<p align="center">
+  <a href="https://volr.cc">
+    <img src="public/og.png" alt="volr banner: Contrôle surprise. Une perturbation à votre station ? Vérifiez sur volr.cc" width="720" />
+  </a>
+</p>
+
 ---
 
 ## ✨ Features
