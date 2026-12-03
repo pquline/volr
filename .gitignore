@@ -24,3 +24,5 @@ build
 .DS_Store
 Thumbs.db
 .amplify-hosting
+.env.production
+.env*.local
