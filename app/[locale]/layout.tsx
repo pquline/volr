@@ -20,10 +20,34 @@ export const viewport: Viewport = {
   ],
 };
 
+const description =
+  "The interactive platform for reporting and viewing public transportation disruptions in real time, ensuring more informed journeys.";
+
+// Share preview shown when a volr link is posted (WhatsApp, X, Discord, LinkedIn…)
+const shareImage = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: "volr : Contrôle surprise. Une perturbation à votre station ? Vérifiez sur volr.cc",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL ?? "https://volr.cc"),
   title: "volr",
-  description:
-    "The interactive platform for reporting and viewing public transportation disruptions in real time, ensuring more informed journeys.",
+  description,
+  openGraph: {
+    type: "website",
+    siteName: "volr",
+    title: "volr",
+    description,
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "volr",
+    description,
+    images: [shareImage],
+  },
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
