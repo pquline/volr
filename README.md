@@ -83,6 +83,15 @@ new migration, apply it to Supabase using the **direct** connection string
 DATABASE_URL="<supabase direct connection string>" npx prisma migrate deploy
 ```
 
+Every table in the `public` schema must have Row-Level Security enabled, or Supabase's Data API
+lets anyone with the public anon key read and change it. The app only uses Prisma (which connects
+as the table owner and is not affected by RLS), so a new table just needs this line in its
+migration, with no policy:
+
+```sql
+ALTER TABLE "MyNewTable" ENABLE ROW LEVEL SECURITY;
+```
+
 ### Production Deployment
 
 1. Build the application:
